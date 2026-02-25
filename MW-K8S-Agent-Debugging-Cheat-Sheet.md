@@ -643,8 +643,10 @@ Spin up a temporary debug pod with curl, dig, nslookup, netcat and other network
 kubectl run debug --rm -it --image=nicolaka/netshoot -n <NAMESPACE> -- /bin/bash
 ```
 Once inside the debug pod:
-bashcurl -v https://<YOUR_TARGET_HOST>
-nslookup <YOUR_TARGET_HOST>
-dig <YOUR_TARGET_HOST>
-nc -zv <YOUR_TARGET_HOST> 443
-ping <YOUR_TARGET_HOST>
+```
+curl -v http://mw-service.mw-agent-ns:9320
+nslookup mw-service.mw-agent-ns
+dig mw-service.mw-agent-ns
+nc -zv mw-service.mw-agent-ns 9320
+ping mw-service.mw-agent-ns
+```
