@@ -61,12 +61,14 @@ kubectl get daemonset mw-lang-detector -n mw-agent-ns
 
 ```bash
 kubectl get otelinst mw-autoinstrumentation -n mw-agent-ns
+kubectl get instrumentations.opentelemetry.io mw-autoinstrumentation -n mw-agent-ns
 ```
 
 **Inspect full Instrumentation CR:**
 
 ```bash
 kubectl get otelinst mw-autoinstrumentation -n mw-agent-ns -o yaml
+kubectl get instrumentations.opentelemetry.io mw-autoinstrumentation -n mw-agent-ns -o yaml
 ```
 
 ---
@@ -408,7 +410,7 @@ gcloud compute firewall-rules create cert-manager-9443 \
 
 ### EKS Fargate — Known Limitations
 
-- DaemonSets: NOT supported (agent runs as StatefulSet)
+- DaemonSets: NOT supported
 - UI-driven auto-instrumentation: NOT supported (use manual annotations)
 - `mw-agent-ns` must be included in a Fargate profile or pods stay in `Pending`
 - Logs collected via AWS Fluent Bit log router (not `/var/log/containers`)
