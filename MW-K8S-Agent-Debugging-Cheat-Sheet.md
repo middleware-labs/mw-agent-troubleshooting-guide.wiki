@@ -634,3 +634,17 @@ spec:
 ```
 --set mw-autoinstrumentation.opentelemetry-operator.enabled=false
 ```
+
+#20 Debug pod 
+
+K8s Network Debug Pod
+Spin up a temporary debug pod with curl, dig, nslookup, netcat and other network tools pre-installed:
+```
+kubectl run debug --rm -it --image=nicolaka/netshoot -n <NAMESPACE> -- /bin/bash
+```
+Once inside the debug pod:
+bashcurl -v https://<YOUR_TARGET_HOST>
+nslookup <YOUR_TARGET_HOST>
+dig <YOUR_TARGET_HOST>
+nc -zv <YOUR_TARGET_HOST> 443
+ping <YOUR_TARGET_HOST>
