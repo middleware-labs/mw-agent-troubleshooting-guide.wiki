@@ -6,6 +6,8 @@
 # Are all mw-agent pods running?
 kubectl get pods -n mw-agent-ns
 
+kubectl describe pod <MW_AGENT_POD> -n <NAMESPACE>
+
 # Quick overview of everything in the namespace
 kubectl get all -n mw-agent-ns
 
