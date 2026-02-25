@@ -682,7 +682,7 @@ spec:
       - name: OTEL_EXPORTER_OTLP_ENDPOINT
         value: http://mw-service.mw-agent-ns:9320
       - name: MW_API_KEY
-        value: {{ or .Values.global.mw.apiKey "XXXXXX" | quote }}
+        value: your-api-key
       - name: OTEL_PROPAGATORS
         value: tracecontext,baggage,b3
   nodejs:
@@ -714,7 +714,7 @@ spec:
       - name: OTEL_EXPORTER_OTLP_PROTOCOL
         value: grpc
       - name: MW_API_KEY
-        value: {{ or .Values.global.mw.apiKey "XXXXXX" | quote }}
+        value: your-api-key
       - name: OTEL_PROPAGATORS
         value: tracecontext,baggage,b3
 ```
