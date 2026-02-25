@@ -13,8 +13,8 @@ journalctl -u mw-agent --since "30 min ago"
 <pre><code class="language-bash">curl -v https://app.middleware.io:443
 ss -tlnp | grep 9319
 netstat -tlnp | grep 9319
-nslookup app.middleware.io:443
-dig app.middleware.io:443
+nslookup app.middleware.io
+dig app.middleware.io
 curl -I  https://app.middleware.io:443
 
 </code></pre>
@@ -26,7 +26,6 @@ MW_API_KEY | API key for auth | export MW_API_KEY="xxx"
 MW_TARGET | Backend target URL | export MW_TARGET="https://..."
 MW_AGENT_PORT | Agent listen port | export MW_AGENT_PORT="9319"
 
-
 <h2>Quick Diagnostic Script</h2>
 <pre><code class="language-bash">#!/bin/bash
 echo "=== MW-Agent Diagnostics ==="
@@ -37,12 +36,10 @@ echo ""
 echo "--- Agent Process ---"
 ps aux | grep mw-agent | grep -v grep
 echo ""
-
 echo ""
 echo "--- Recent Errors (last 50 lines) ---"
 journalctl -u mw-agent -n 50 --no-pager | grep -i "error\|warn\|fatal"
-echo ""
-
+echo "
 echo "--- Memory Usage ---"
 ps -o pid,rss,vsz,comm -p $(pgrep mw-agent) 
 echo ""
