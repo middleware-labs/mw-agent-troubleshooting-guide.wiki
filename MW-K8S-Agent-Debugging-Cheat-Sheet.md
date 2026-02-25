@@ -719,7 +719,7 @@ spec:
         value: tracecontext,baggage,b3
 ```
 
-## 22 Use Mw agent stable version
+## 22 Use Mw agent LTS version
 
 ```
 helm install mw-agent middleware-labs/mw-kube-agent-v3 \
