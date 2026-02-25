@@ -650,3 +650,71 @@ dig mw-service.mw-agent-ns
 nc -zv mw-service.mw-agent-ns 9320
 ping mw-service.mw-agent-ns
 ```
+
+#21 Autoinstrument resource yaml
+
+```
+apiVersion: opentelemetry.io/v1alpha1
+kind: Instrumentation
+metadata:
+  name: mw-autoinstrumentation
+  namespace: mw-agent-ns
+spec:
+  exporter:
+    endpoint: http://mw-service.mw-agent-ns:9319
+  propagators:
+    - tracecontext
+    - baggage
+    - b3
+  sampler:
+    type: parentbased_traceidratio
+    argument: "1.0"
+  python:
+    env:
+      - name: MW_AGENT_SERVICE
+        value: mw-service.mw-agent-ns.svc.cluster.local
+      - name: GIT_PYTHON_REFRESH
+        value: quiet
+      - name: MW_K8S_PYTHON_INSTRUMENTATION
+        value: 'true'
+      - name: MW_TRACKER
+        value: 'false'
+      - name: OTEL_EXPORTER_OTLP_ENDPOINT
+        value: http://mw-service.mw-agent-ns:9320
+      - name: MW_API_KEY
+        value: {{ or .Values.global.mw.apiKey "XXXXXX" | quote }}
+      - name: OTEL_PROPAGATORS
+        value: tracecontext,baggage,b3
+  nodejs:
+    env:
+      - name: OTEL_NODE_DISABLED_INSTRUMENTATIONS
+        value: fs,dns,net
+      - name: OTEL_PROPAGATORS
+        value: b3,tracecontext,baggage
+  go:
+    env:
+      - name: OTEL_EXPORTER_OTLP_ENDPOINT
+        value: http://mw-service.mw-agent-ns:9319
+      - name: OTEL_EXPORTER_OTLP_PROTOCOL
+        value: grpc
+      - name: OTEL_PROPAGATORS
+        value: b3,tracecontext,baggage
+  dotnet:
+    env:
+      - name: OTEL_EXPORTER_OTLP_ENDPOINT
+        value: http://mw-service.mw-agent-ns:9320
+      - name: OTEL_PROPAGATORS
+        value: b3,tracecontext,baggage
+  java:
+    env:
+      - name: MW_AGENT_SERVICE
+        value: mw-service.mw-agent-ns.svc.cluster.local
+      - name: OTEL_EXPORTER_OTLP_ENDPOINT
+        value: http://mw-service.mw-agent-ns:9319
+      - name: OTEL_EXPORTER_OTLP_PROTOCOL
+        value: grpc
+      - name: MW_API_KEY
+        value: {{ or .Values.global.mw.apiKey "XXXXXX" | quote }}
+      - name: OTEL_PROPAGATORS
+        value: tracecontext,baggage,b3
+```
