@@ -527,7 +527,37 @@ echo "========================================="
 
 ---
 
-## 14. Uninstall and Cleanup
+## 13 Patch Autoinstrumenation Image
+
+```yaml
+
+kubectl patch instrumentation mw-autoinstrumentation \
+  -n mw-agent-ns \
+  --type='merge' \
+  -p '{
+    "spec": {
+      "go": {
+        "image": "ghcr.io/middleware-labs/opentelemetry-go-instrumentation/autoinstrumentation-go:v0.24.0"
+      }
+    }
+  }'
+
+```
+## 14 Patch resources remove deployment limits
+
+```yaml
+kubectl patch deployment mw-kube-agent -n mw-agent-ns --type json -p '[
+  {"op": "remove", "path": "/spec/template/spec/containers/0/resources/limits"}
+]'
+```
+
+## 15 TO see sidecar golang instrumentation logs
+
+```yaml
+kubectl logs shippingservice-846bddc898-8nb4z -c opentelemetry-auto-instrumentation -n default
+```
+
+## 16. Uninstall and Cleanup
 
 ```bash
 # Remove Helm release
