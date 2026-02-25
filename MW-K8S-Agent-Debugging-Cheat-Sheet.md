@@ -553,13 +553,21 @@ kubectl patch deployment mw-kube-agent -n mw-agent-ns --type json -p '[
 ]'
 ```
 
-## 15 TO see sidecar golang instrumentation logs
+## 15 To see sidecar golang instrumentation logs
 
 ```yaml
 kubectl logs shippingservice-846bddc898-8nb4z -c opentelemetry-auto-instrumentation -n default
 ```
 
-## 16. Uninstall and Cleanup
+## 16 Find executable path for golang process
+
+K8s Troubleshooting
+```kubectl exec -it <POD_NAME> -n <NAMESPACE> -- /bin/sh
+ps aux
+ls -l /proc/<PID>/exe
+``` 
+
+## 17. Uninstall and Cleanup
 
 ```bash
 # Remove Helm release
@@ -567,4 +575,62 @@ helm uninstall mw-agent -n mw-agent-ns
 
 # Delete namespace
 kubectl delete namespace mw-agent-ns
+```
+
+
+## 18 OBI ebpf setup
+
+```
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: flask-app
+  namespace: default
+  labels:
+    app: flask-app
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: flask-app
+  template:
+    metadata:
+      creationTimestamp: null
+      labels:
+        app: flask-app
+    spec:
+      containers:
+        - name: flask-app
+          image: ghcr.io/middleware-labs/node-redis-example:test54
+          ports:
+            - name: http
+              containerPort: 8000
+              protocol: TCP
+          env:
+            - name: ENVIRONMENT
+              value: production
+            - name: TZ
+              value: America/Chicago
+        - name: obi
+          image: >-
+            ghcr.io/open-telemetry/opentelemetry-ebpf-instrumentation/ebpf-instrument:main
+          env:
+            - name: OTEL_SERVICE_NAME
+              value: flask-app
+            - name: OTEL_EBPF_OPEN_PORT
+              value: '8000'
+            - name: OTEL_EXPORTER_OTLP_ENDPOINT
+              value: http://mw-service.mw-agent-ns:9320/
+            - name: OTEL_EBPF_KUBE_METADATA_ENABLE
+              value: 'false'
+          securityContext:
+            privileged: true
+      shareProcessNamespace: true
+      securityContext: {}
+```
+
+## 19 If otel operator is already there 
+
+```
+--set mw-autoinstrumentation.opentelemetry-operator.enabled=false
 ```
