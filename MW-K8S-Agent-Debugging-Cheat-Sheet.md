@@ -635,7 +635,7 @@ spec:
 --set mw-autoinstrumentation.opentelemetry-operator.enabled=false
 ```
 
-#20 Debug pod 
+## 20 Debug pod 
 
 K8s Network Debug Pod
 Spin up a temporary debug pod with curl, dig, nslookup, netcat and other network tools pre-installed:
@@ -651,7 +651,7 @@ nc -zv mw-service.mw-agent-ns 9320
 ping mw-service.mw-agent-ns
 ```
 
-#21 Autoinstrument resource yaml
+## 21 Autoinstrument resource yaml
 
 ```
 apiVersion: opentelemetry.io/v1alpha1
