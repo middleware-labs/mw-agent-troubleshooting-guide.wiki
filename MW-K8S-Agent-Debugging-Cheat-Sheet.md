@@ -718,3 +718,16 @@ spec:
       - name: OTEL_PROPAGATORS
         value: tracecontext,baggage,b3
 ```
+
+## 22 Use Mw agent stable version
+
+```
+helm install mw-agent middleware-labs/mw-kube-agent-v3 \
+  --version 1.6.7 \
+  --set global.mw.apiKey=api-key \
+  --set global.mw.target=https://msehd-fdr.middleware.io:443 \
+  --set opsai.enabled=true \
+  --set mw-autoinstrumentation.enabled=true \
+  --set global.clusterMetadata.name=old \
+  -n mw-agent-ns --create-namespace
+```
