@@ -628,12 +628,15 @@ spec:
           env:
             - name: OTEL_SERVICE_NAME
               value: flask-app
+            # your main app container port
             - name: OTEL_EBPF_OPEN_PORT
-              value: '8000'
+              value: '8080'
             - name: OTEL_EXPORTER_OTLP_ENDPOINT
-              value: http://mw-service.mw-agent-ns:9320/
+              value: http://mw-service.mw-agent-ns:9320
             - name: OTEL_EBPF_KUBE_METADATA_ENABLE
               value: 'false'
+            - name: OTEL_EBPF_BPF_CONTEXT_PROPAGATION
+              value: 'all'
           securityContext:
             privileged: true
       shareProcessNamespace: true
