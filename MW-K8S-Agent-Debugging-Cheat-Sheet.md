@@ -544,6 +544,17 @@ kubectl patch instrumentation mw-autoinstrumentation \
     }
   }'
 
+kubectl patch instrumentation mw-autoinstrumentation -n mw-agent-ns --type='json' -p='[
+  {
+    "op": "add",
+    "path": "/spec/java/env/-",
+    "value": {
+      "name": "YOUR_ENV_NAME",
+      "value": "your-env-value"
+    }
+  }
+]'
+
 ```
 ## 14 Patch resources remove deployment limits
 
