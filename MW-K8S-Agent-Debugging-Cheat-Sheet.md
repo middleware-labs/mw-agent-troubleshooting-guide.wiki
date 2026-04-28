@@ -745,3 +745,9 @@ helm install mw-agent middleware-labs/mw-kube-agent-v3 \
   --set global.clusterMetadata.name=old \
   -n mw-agent-ns --create-namespace
 ```
+
+## 23 Huge Number of Resources 
+
+```
+kubectl get all -A | wc -l
+```
