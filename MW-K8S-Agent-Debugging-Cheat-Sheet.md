@@ -762,7 +762,7 @@ helm upgrade mw-agent middleware-labs/mw-kube-agent-v3 \
   --server-side=false
 ```
 
-##25 Operator Debug
+## 25 Operator Debug
 ```
 kubectl patch deployment mw-agent-opentelemetry-operator \
   -n mw-agent-ns \
