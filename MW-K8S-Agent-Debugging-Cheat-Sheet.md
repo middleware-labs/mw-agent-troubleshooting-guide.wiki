@@ -751,3 +751,32 @@ helm install mw-agent middleware-labs/mw-kube-agent-v3 \
 ```
 kubectl get all -A | wc -l
 ```
+
+## 24 Force apply
+
+```
+helm upgrade mw-agent middleware-labs/mw-kube-agent-v3 \
+  --reuse-values \
+  --set daemonset.resources.limits.memory=1024Mi \
+  -n mw-agent-ns \
+  --server-side=false
+```
+
+##25 Operator Debug
+```
+kubectl patch deployment mw-agent-opentelemetry-operator \
+  -n mw-agent-ns \
+  --type='json' \
+  -p='[{"op": "replace", "path": "/spec/template/spec/containers/0/resources/limits/memory", "value": "1Gi"}]'
+
+kubectl patch deployment mw-agent-opentelemetry-operator \
+-n mw-agent-ns \
+--type='json' \
+-p='[
+  {
+    "op": "add",
+    "path": "/spec/template/spec/containers/0/args/-",
+    "value": "--zap-log-level=debug"
+  }
+]'
+```
